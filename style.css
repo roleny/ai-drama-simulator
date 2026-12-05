@@ -42,7 +42,9 @@ h2 { font-size: 19px; margin-bottom: 10px; }
 .ghost {
   background: transparent; border: 1px solid #3a4a6d;
   color: #9aa7bd; padding: 10px 18px; border-radius: 8px; cursor: pointer;
+  font-size: 14px;
 }
+.ghost:hover { color: #cfe0ff; border-color: #3d5480; }
 .result h3 { font-size: 16px; margin: 18px 0 8px; }
 .badge {
   display: inline-block; padding: 4px 12px; border-radius: 20px;
@@ -66,14 +68,14 @@ input {
   padding: 12px 14px; border-radius: 10px; font-size: 15px; outline: none;
 }
 input:focus { border-color: #2b6cff; }
-.searchbar button, .chips button {
+.searchbar button {
   background: #2b6cff; color: #fff; border: none; padding: 12px 20px;
   border-radius: 10px; cursor: pointer; font-size: 15px;
 }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips button {
   background: #1c2537; color: #9aa7bd; border: 1px solid #2b3752;
-  padding: 7px 13px; font-size: 13px; border-radius: 20px;
+  padding: 7px 13px; font-size: 13px; border-radius: 20px; cursor: pointer;
 }
 .chips button:hover { color: #cfe0ff; border-color: #3d5480; }
 .answer {
@@ -91,11 +93,13 @@ input:focus { border-color: #2b6cff; }
 .law-item span { color: #8b97ab; font-size: 13px; }
 .warn { color: #ffc069; font-size: 13.5px; margin-top: 14px; }
 footer { text-align: center; color: #4d596e; font-size: 13px; padding: 30px 20px; }
+
+/* ===== 按钮行 ===== */
 .btn-row {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 .primary {
   background: #2b6cff;
@@ -110,4 +114,68 @@ footer { text-align: center; color: #4d596e; font-size: 13px; padding: 30px 20px
 .primary:hover {
   background: #4a84ff;
   transform: translateY(-1px);
+}
+
+/* ===== 打印报告容器：屏幕上不显示 ===== */
+#print-report { display: none; }
+
+/* ===== 打印样式 ===== */
+@media print {
+  header, nav, footer, .panel, .tab { display: none !important; }
+
+  body { background: #fff !important; color: #000 !important; }
+
+  #print-report {
+    display: block !important;
+    color: #000;
+    font-family: "Songti SC", "SimSun", "Microsoft YaHei", serif;
+    padding: 0;
+    margin: 0;
+  }
+  #print-report h1 {
+    font-size: 20pt;
+    text-align: center;
+    margin-bottom: 6mm;
+    border-bottom: 2px solid #000;
+    padding-bottom: 4mm;
+  }
+  #print-report h2 {
+    font-size: 14pt;
+    margin: 8mm 0 4mm;
+    border-left: 4px solid #000;
+    padding-left: 3mm;
+  }
+  .print-meta {
+    font-size: 10.5pt;
+    margin: 2mm 0;
+    line-height: 1.8;
+  }
+  .print-item {
+    margin-bottom: 5mm;
+    page-break-inside: avoid;
+  }
+  .print-item-title {
+    font-size: 12pt;
+    font-weight: bold;
+    margin-bottom: 1.5mm;
+  }
+  .print-item-desc {
+    font-size: 10.5pt;
+    line-height: 1.8;
+    text-indent: 2em;
+  }
+  .print-item-src {
+    font-size: 9.5pt;
+    color: #333;
+    margin-top: 1mm;
+    font-style: italic;
+  }
+  .print-foot {
+    font-size: 9.5pt;
+    color: #333;
+    margin-top: 4mm;
+    line-height: 1.7;
+    border-top: 1px dashed #999;
+    padding-top: 3mm;
+  }
 }
