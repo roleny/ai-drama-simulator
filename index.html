@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 短剧合规决策模拟器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>AI 短剧合规决策模拟器</h1>
+  <p class="sub">AI 辅助短剧创作与商用的知识产权 · 人格权 · 法律伦理自查工具</p>
+  <nav>
+    <button class="tab active" data-tab="sim">① 合规体检</button>
+    <button class="tab" data-tab="qa">② 法律问答</button>
+    <button class="tab" data-tab="law">③ 法条速查</button>
+    <button class="tab" data-tab="about">④ 关于与免责</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 模块1 决策模拟器 -->
+  <section id="sim" class="panel active">
+    <div class="card">
+      <h2 id="q-title"></h2>
+      <p id="q-desc" class="desc"></p>
+      <div id="options" class="options"></div>
+      <div class="progress"><div id="bar"></div></div>
+      <button id="restart" class="ghost" hidden>重新开始</button>
+    </div>
+    <div id="result" class="card result" hidden></div>
+  </section>
+
+  <!-- 模块2 问答 -->
+  <section id="qa" class="panel">
+    <div class="card">
+      <h2>法律问答</h2>
+      <p class="desc">输入关键词，或直接点击下方常见问题。</p>
+      <div class="searchbar">
+        <input id="qa-input" type="text" placeholder="例如：AI 写的剧本著作权归谁？">
+        <button id="qa-btn">提问</button>
+      </div>
+      <div id="qa-hot" class="chips"></div>
+      <div id="qa-answer" class="answer" hidden></div>
+    </div>
+  </section>
+
+  <!-- 模块3 法条 -->
+  <section id="law" class="panel">
+    <div class="card">
+      <h2>法条与规范速查</h2>
+      <p class="desc">点击卡片查看要点。</p>
+      <div id="law-list" class="law-list"></div>
+      <div id="law-detail" class="answer" hidden></div>
+    </div>
+  </section>
+
+  <!-- 模块4 关于 -->
+  <section id="about" class="panel">
+    <div class="card">
+      <h2>项目说明</h2>
+      <p><b>主题：</b>以"AI 辅助短剧创作与商用"为场景，分析其中的知识产权保护、人格权保护与法律伦理问题，并设计可交互的合规决策模拟器。</p>
+      <p><b>使用方式：</b>①合规体检模块通过逐项追问，输出风险等级、法律依据与整改建议；②法律问答模块围绕高频法律困境提供参考回答；③法条速查模块汇总核心规范要点。</p>
+      <p><b>知识来源：</b>《民法典》人格权编、《个人信息保护法》、《人工智能生成合成内容标识办法》、《互联网信息服务深度合成管理规定》、《微短剧发展管理办法》、最高人民法院涉人工智能纠纷案件意见，以及短剧漫剧行业版权保护指引等。</p>
+      <p class="warn"><b>免责声明：</b>本工具为课程作业性质的法律合规学习演示，输出内容仅供参考，不构成法律建议，亦不能替代执业律师的专业意见。具体事宜应以现行法律法规及各方约定为准。</p>
+    </div>
+  </section>
+</main>
+
+<footer>AI 短剧合规决策模拟器 · 课程作业演示 · 2026</footer>
+<script src="app.js"></script>
+</body>
+</html>
