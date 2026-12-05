@@ -121,13 +121,25 @@ footer { text-align: center; color: #4d596e; font-size: 13px; padding: 30px 20px
 
 /* ===== 打印样式 ===== */
 @media print {
-  header, nav, footer, .panel, .tab { display: none !important; }
+  /* 隐藏屏幕上的一切，只留打印报告 */
+  header, nav, footer, .panel, .tab, .card, main {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  body > *:not(#print-report) { display: none !important; }
 
-  body { background: #fff !important; color: #000 !important; }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
 
   #print-report {
     display: block !important;
+    visibility: visible !important;
     color: #000;
+    background: #fff;
     font-family: "Songti SC", "SimSun", "Microsoft YaHei", serif;
     padding: 0;
     margin: 0;
