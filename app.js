@@ -342,8 +342,11 @@ function renderNode(id) {
   });
 }
 
+let lastResult = null;   // 记录最近一次结果，供导出使用
+
 function renderResult(key) {
   const r = RESULTS[key];
+  lastResult = r;
   const box = $('#result');
   box.hidden = false;
   let html = `<span class="badge risk-${r.level}">${LEVEL_TEXT[r.level]}</span>
@@ -355,11 +358,44 @@ function renderResult(key) {
       ${it.s ? `<span class="src">依据：${it.s}</span>` : ""}
     </div>`;
   });
-  html += `<button class="ghost" onclick="resetSim()">重新开始体检</button>`;
+  html += `<div class="btn-row">
+    <button class="primary" onclick="exportReport()">📄 导出自查台账</button>
+    <button class="ghost" onclick="resetSim()">重新开始体检</button>
+  </div>`;
   box.innerHTML = html;
   $('.card:first-child').hidden = true;
   path = [];
 }
+
+/* 导出自查台账 */
+function exportReport() {
+  if (!lastResult) return;
+  const now = new Date().toLocaleString('zh-CN');
+  const lv = LEVEL_TEXT[lastResult.level];
+  let txt = "AI 短剧合规自查台账\n";
+  txt += "=".repeat(36) + "\n";
+  txt += `生成时间：${now}\n`;
+  txt += `总体结论：${lv} —— ${lastResult.title}\n`;
+  if (lastResult.desc) txt += `说明：${lastResult.desc}\n`;
+  txt += "\n【风险清单与依据】\n\n";
+  lastResult.items.forEach((it, i) => {
+    txt += `${i + 1}. ${it.t}\n`;
+    txt += `   ${it.d}\n`;
+    if (it.s) txt += `   依据：${it.s}\n`;
+    txt += "\n";
+  });
+  txt += "-".repeat(36) + "\n";
+  txt += "合规提示：授权书面化、全程留痕、上线前审查、及时维权。\n";
+  txt += "免责声明：本台账由课程作业演示工具生成，仅供参考，不构成法律建议。\n";
+
+  const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `AI短剧合规自查台账_${Date.now()}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+window.exportReport = exportReport;
 
 function resetSim() {
   $('#result').hidden = true;
