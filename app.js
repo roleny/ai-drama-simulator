@@ -316,7 +316,7 @@ document.querySelectorAll('.tab').forEach(btn => {
 // 决策树
 let path = [];
 const LEVEL_TEXT = { high: "高风险", mid: "中风险", low: "低风险" };
-let lastResult = null;   // 记录最近一次结果，供导出台账使用
+let lastResult = null;   // 记录最近一次结果，供导出使用
 
 function renderNode(id) {
   const node = TREE[id];
@@ -351,7 +351,8 @@ function renderResult(key) {
     </div>`;
   });
   html += `<div class="btn-row">
-    <button class="primary" onclick="exportReport()">📄 导出自查台账</button>
+    <button class="primary" onclick="exportPDF()">📄 导出 PDF 报告</button>
+    <button class="ghost" onclick="exportReport()">⬇ 下载 TXT 备份</button>
     <button class="ghost" onclick="resetSim()">重新开始体检</button>
   </div>`;
   box.innerHTML = html;
@@ -359,7 +360,35 @@ function renderResult(key) {
   path = [];
 }
 
-/* 导出自查台账 */
+/* 导出 PDF：通过浏览器打印实现，用户在打印对话框中选"另存为 PDF" */
+function exportPDF() {
+  if (!lastResult) return;
+  const r = lastResult;
+  const now = new Date().toLocaleString('zh-CN');
+  const lv = LEVEL_TEXT[r.level];
+
+  const printBox = document.getElementById('print-report');
+  let html = `<h1>AI 短剧合规自查报告</h1>`;
+  html += `<p class="print-meta">生成时间：${now}</p>`;
+  html += `<p class="print-meta">总体结论：${lv} —— ${r.title}</p>`;
+  if (r.desc) html += `<p class="print-meta">说明：${r.desc}</p>`;
+  html += `<h2>风险清单与法律依据</h2>`;
+  r.items.forEach((it, i) => {
+    html += `<div class="print-item">
+      <p class="print-item-title">${i + 1}. ${it.t}</p>
+      <p class="print-item-desc">${it.d}</p>
+      ${it.s ? `<p class="print-item-src">依据：${it.s}</p>` : ""}
+    </div>`;
+  });
+  html += `<p class="print-foot">合规提示：授权书面化、全程留痕、上线前审查、及时维权。</p>`;
+  html += `<p class="print-foot">免责声明：本报告由课程作业演示工具生成，仅供参考，不构成法律建议。</p>`;
+  printBox.innerHTML = html;
+
+  window.print();
+}
+window.exportPDF = exportPDF;
+
+/* 导出 TXT 备份 */
 function exportReport() {
   if (!lastResult) return;
   const now = new Date().toLocaleString('zh-CN');
