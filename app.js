@@ -384,7 +384,10 @@ function exportPDF() {
   html += `<p class="print-foot">免责声明：本报告由课程作业演示工具生成，仅供参考，不构成法律建议。</p>`;
   printBox.innerHTML = html;
 
-  window.print();
+  // 等浏览器完成一次渲染，再调打印，避免打印空快照
+  setTimeout(() => {
+    window.print();
+  }, 300);
 }
 window.exportPDF = exportPDF;
 
