@@ -1,6 +1,4 @@
-/* ========== 一、合规决策树 ==========
-   结构：节点 id -> { title, desc, options:[{label, next}] }
-   terminal 节点出结果 */
+/* ========== 一、合规决策树 ========== */
 const TREE = {
   start: {
     title: "你的项目目前处于哪个环节？",
@@ -14,7 +12,6 @@ const TREE = {
     ]
   },
 
-  /* —— 剧本线 —— */
   script: {
     title: "剧本创作中，人类参与程度如何？",
     desc: "这决定成果能否主张著作权保护。",
@@ -28,7 +25,6 @@ const TREE = {
   script_co:    { result: "script_co" },
   script_ai:    { result: "script_ai" },
 
-  /* —— 形象线 —— */
   face: {
     title: "角色形象是否取材于真实自然人？",
     desc: "包括明星、模特、路人，乃至已故演员。",
@@ -42,7 +38,6 @@ const TREE = {
   face_no:   { result: "face_no" },
   face_orig: { result: "face_orig" },
 
-  /* —— 声音线 —— */
   voice: {
     title: "AI 配音是否模仿或使用了特定真人的声音？",
     desc: "声音保护参照肖像权规则，判断核心是\"可识别性\"。",
@@ -56,7 +51,6 @@ const TREE = {
   voice_weak: { result: "voice_weak" },
   voice_no:   { result: "voice_no" },
 
-  /* —— 训练数据线 —— */
   train: {
     title: "训练模型的素材来源是？",
     desc: "训练阶段侵权目前在司法实践中仍有争议，但风险较现实。",
@@ -70,7 +64,6 @@ const TREE = {
   train_bad: { result: "train_bad" },
   train_pub: { result: "train_pub" },
 
-  /* —— 上线线 —— */
   release: {
     title: "上线前，你最担心哪个环节没有落实？",
     desc: "以下任一项缺失都可能带来行政或民事风险。",
@@ -323,6 +316,7 @@ document.querySelectorAll('.tab').forEach(btn => {
 // 决策树
 let path = [];
 const LEVEL_TEXT = { high: "高风险", mid: "中风险", low: "低风险" };
+let lastResult = null;   // 记录最近一次结果，供导出台账使用
 
 function renderNode(id) {
   const node = TREE[id];
@@ -341,8 +335,6 @@ function renderNode(id) {
     $('#options').appendChild(b);
   });
 }
-
-let lastResult = null;   // 记录最近一次结果，供导出使用
 
 function renderResult(key) {
   const r = RESULTS[key];
