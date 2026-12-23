@@ -1,6 +1,5 @@
 /* ============================================================
    AI 短剧合规决策模拟器 · 样式
-   配套 index.html（单页 + 4 tab）
    ============================================================ */
 
 :root {
@@ -123,24 +122,49 @@ main {
   font-weight: 700;
   margin-bottom: 8px;
   letter-spacing: -0.2px;
+  line-height: 1.55;
 }
 
-.card .desc,
-.desc {
+.card .desc, .desc {
   font-size: 14px;
   color: var(--text-dim);
   margin-bottom: 18px;
   line-height: 1.7;
 }
 
-/* ---------- 体检选项 ---------- */
+/* ---------- 体检元信息 ---------- */
+.quiz-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.q-step {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(76, 141, 255, 0.12);
+  border-radius: 6px;
+  padding: 3px 10px;
+}
+
+.q-type {
+  font-size: 12px;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 9px;
+}
+
+/* ---------- 选项 ---------- */
 .options { display: flex; flex-direction: column; gap: 10px; }
 
 .option {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 4px 12px;
+  align-items: start;
   background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -166,9 +190,42 @@ main {
   color: var(--text);
 }
 
-.opt-label { font-weight: 500; }
+.option.just-picked {
+  box-shadow: 0 0 0 2px rgba(76, 141, 255, 0.35);
+}
+
+.opt-check {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  position: relative;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.option.picked .opt-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.option.picked .opt-check::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.opt-label { font-weight: 500; line-height: 1.6; }
 
 .opt-hint {
+  grid-column: 2;
   font-size: 12.5px;
   color: var(--text-dim);
   line-height: 1.6;
@@ -188,9 +245,19 @@ main {
   width: 0;
   background: var(--accent);
   transition: width 0.35s ease;
+  border-radius: 3px;
 }
 
-/* ---------- 按钮 ---------- */
+/* ---------- 体检按钮组 ---------- */
+.quiz-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.quiz-actions .spacer { flex: 1; }
+
 button.ghost, .ghost {
   background: transparent;
   border: 1px solid var(--border);
@@ -214,7 +281,7 @@ button.primary, .primary {
   border: 1px solid var(--accent);
   color: #fff;
   border-radius: 9px;
-  padding: 9px 20px;
+  padding: 9px 22px;
   font-size: 13.5px;
   font-weight: 600;
   font-family: inherit;
@@ -222,9 +289,15 @@ button.primary, .primary {
   transition: opacity 0.15s, transform 0.12s;
 }
 
-button.primary:hover, .primary:hover { opacity: 0.88; transform: translateY(-1px); }
+button.primary:hover:not(:disabled), .primary:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
 
-#restart { margin-top: 18px; }
+button.primary:disabled, .primary:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
 
 /* ---------- 结果卡片 ---------- */
 .result {
@@ -310,7 +383,7 @@ button.primary:hover, .primary:hover { opacity: 0.88; transform: translateY(-1px
   border-top: 1px solid var(--border);
 }
 
-/* ---------- 引用chip ---------- */
+/* ---------- 引用 chip ---------- */
 .ref-chips { display: flex; flex-wrap: wrap; gap: 7px; }
 
 .ref-chip {
@@ -622,11 +695,11 @@ footer {
 @media print {
   body > *:not(#print-report) { display: none !important; }
   #print-report { display: block !important; }
-  body { background: #fff; color: #000; }
+  body { background: #fff; color: #000; display: block; }
   .print-pre {
     font-family: "PingFang SC", "Microsoft YaHei", monospace;
-    font-size: 11.5pt;
-    line-height: 1.75;
+    font-size: 11pt;
+    line-height: 1.8;
     white-space: pre-wrap;
     word-break: break-word;
     padding: 0;
@@ -646,11 +719,13 @@ footer {
 
   main { padding: 18px 14px 44px; }
   .card, .result { padding: 18px; border-radius: 10px; }
-
   .card h2 { font-size: 17px; }
 
-  .option { padding: 12px 14px; font-size: 14px; }
+  .option { padding: 13px 14px; font-size: 14px; }
   .opt-hint { font-size: 12px; }
+
+  .quiz-actions { flex-wrap: wrap; }
+  .quiz-actions button { flex: 1; min-width: 120px; }
 
   .searchbar { flex-direction: column; }
   #qa-btn { padding: 11px 0; width: 100%; }
@@ -669,7 +744,6 @@ footer {
   .toast { bottom: 22px; font-size: 13px; padding: 10px 16px; }
 }
 
-/* ---------- 打印时隐藏交互元素 ---------- */
 @media print {
-  .result-actions, .detail-close, .toast { display: none !important; }
+  .result-actions, .detail-close, .toast, .quiz-actions { display: none !important; }
 }
