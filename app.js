@@ -1,9 +1,7 @@
 /* ============================================================
    AI 辅助短剧创作与商用 · 合规决策模拟器
-   数据 + 逻辑合并文件
-   修改内容只需改本文件的数据部分
-   内容来源：AI辅助短剧创作与商用条文检索.docx
-             AI短剧创作与商用_法条文献检索报告.md
+   数据 + 逻辑合并文件（扁平结构版）
+   路径：/app.js
    ============================================================ */
 
 /* ==================== 一、数据部分 ==================== */
@@ -36,84 +34,88 @@ const GUANKA = [
   },
   {
     id: 3,
-    name: '后期与标识',
-    acts: '去水印、去掉"AI 生成"标记、修改台词',
-    issues: '不得删除、篡改、隐匿标识；深度合成显著标识义务',
+    name: '标识与披露',
+    acts: '发布前添加 AI 标识、隐式元数据、内容标签',
+    issues: '显式标识位置与尺寸、隐式标识写入、平台必选标签',
     rules: [
-      '《人工智能生成合成内容标识办法》§4—§10',
-      '《互联网信息服务深度合成管理规定》§16—§18',
+      '《人工智能生成合成内容标识办法》§4、§5',
+      '《互联网信息服务深度合成管理规定》§16、§17',
       '《微短剧发展管理办法》§34',
-      '平台标识规范（快手小程序 AI 微短剧标识规范等）'
+      '各平台创作者规范'
     ]
   },
   {
     id: 4,
-    name: '上线与传播',
-    acts: '平台分账、投流、付费解锁',
-    issues: '微短剧备案/许可、平台审核、算法推荐合规、内容标签',
+    name: '平台发布与审核',
+    acts: '上传至抖音/快手/红果/B站/小红书/视频号',
+    issues: '平台准入、内容审核、限流与下架、账号处罚',
     rules: [
-      '《微短剧发展管理办法》§5、§17、§25、§27、§33、§37',
-      '《网络短视频内容审核标准细则》100 条',
-      '平台审核与处置规则（红果、抖音、快手等）'
+      '《网络音视频信息服务管理规定》',
+      '《微短剧发展管理办法》§17、§25',
+      '平台社区规范与创作者协议',
+      '中央网信办 6 类必选标签要求'
     ]
   },
   {
     id: 5,
-    name: '商业化与出海',
-    acts: '广告植入、IP 授权、品牌定制、直播带货、出海发行',
-    issues: '广告可识别性、数字人代言、虚假宣传、未成年人保护、刑事红线',
+    name: '商用与分发变现',
+    acts: '付费观看、广告变现、IP 授权、二次改编',
+    issues: '授权链条完整性、收益分配、侵权追责、合同风险',
     rules: [
-      '《广告法》',
-      '《互联网广告管理办法》§9',
-      '《直播电商监督管理办法》§37',
-      '《刑法》§217、§253 之一、§246、§266'
+      '《著作权法》§10、§24、§53',
+      '《民法典》合同编相关条款',
+      '《信息网络传播权保护条例》',
+      '平台分账与结算规则'
     ]
   }
 ];
 
-/* ---------- 2. 规范体系全景 ---------- */
+/* ---------- 2. 规范体系 ---------- */
 const GUIFAN = [
   {
-    level: '法律',
-    files: '著作权法、民法典、个人信息保护法、刑法、网络安全法（2025 修正）',
-    time: '网络安全法 2026-01-01 施行',
-    core: '权属、人格权、个人信息、刑责；网络安全法新增第 20 条把人工智能写入国家法律'
+    group: '法律',
+    items: [
+      { name: '《中华人民共和国民法典》（人格权编 §1018、§1019、§1023）', url: 'npc.gov.cn' },
+      { name: '《中华人民共和国著作权法》（2020 修正）', url: 'npc.gov.cn' },
+      { name: '《中华人民共和国个人信息保护法》', url: 'npc.gov.cn' },
+      { name: '《中华人民共和国刑法》', url: 'npc.gov.cn' },
+      { name: '《中华人民共和国网络安全法》修改决定（2025-10-28 通过，2026-01-01 施行）', url: 'npc.gov.cn；解读见 cac.gov.cn' }
+    ]
   },
   {
-    level: '行政法规',
-    files: '广播电视管理条例、信息网络传播权保护条例、未成年人网络保护条例',
-    time: '—',
-    core: '无证播出处罚、通知—删除与避风港、未成年人保护'
+    group: '行政法规',
+    items: [
+      { name: '《广播电视管理条例》（1997 国务院令第 228 号，2020 修订）', url: 'gov.cn' },
+      { name: '《信息网络传播权保护条例》（2006 国务院令第 468 号，2013 修订）', url: 'gov.cn' },
+      { name: '《未成年人网络保护条例》（2023-10-16 公布，2024-01-01 施行）', url: 'gov.cn' }
+    ]
   },
   {
-    level: '部门规章',
-    files: '生成式AI暂行办法、深度合成规定、标识办法、算法推荐规定、网络音视频信息服务管理规定、直播电商监督管理办法、互联网广告管理办法、微短剧发展管理办法',
-    time: '2023—2026',
-    core: '训练数据、标识、备案、数字人、广告、微短剧备案许可'
+    group: '部门规章与规范性文件',
+    items: [
+      { name: '《生成式人工智能服务管理暂行办法》', url: 'gov.cn/zhengce/202311/content_6917778.htm' },
+      { name: '《互联网信息服务深度合成管理规定》', url: 'cac.gov.cn/2022-12/11/c_1672221949354811.htm' },
+      { name: '《人工智能生成合成内容标识办法》', url: 'cac.gov.cn/2025-03/14/c_1743654684782215.htm' },
+      { name: '《网络音视频信息服务管理规定》', url: 'cac.gov.cn/2019-11/29/c_1576561820967678.htm' },
+      { name: '《微短剧发展管理办法》', url: 'nrta.gov.cn' }
+    ]
   },
   {
-    level: '规范性文件',
-    files: '网络信息内容生态治理规定、广电总局微短剧系列通知',
-    time: '2020—2025',
-    core: '内容底线；微短剧分类分层审核沿革'
+    group: '司法解释与司法政策',
+    items: [
+      {
+        level: '司法政策',
+        files: '最高法涉人工智能纠纷意见（法发〔2026〕10 号）',
+        time: '2026-09-07',
+        core: '过错责任、AI 换脸拟声、训练数据、通知—删除、证据规则'
+      }
+    ]
   },
   {
-    level: '行业规范',
-    files: '网络视听节目内容审核通则、网络短视频内容审核标准细则（100 条）、网络视听领域版权保护行业自律公约、微短剧创作指引',
-    time: '2017—2026',
-    core: '审核标准清单、"先授权后使用"、AI 视听创作自律'
-  },
-  {
-    level: '平台规则',
-    files: '抖音、红果短剧、快手、腾讯/微信、B 站、小红书等公告与规范；AI 工具平台用户协议',
-    time: '2023—2026',
-    core: '标签、标识规格、审核拦截、限流下架封号、生成内容权属条款'
-  },
-  {
-    level: '司法政策',
-    files: '最高法涉人工智能纠纷意见（法发〔2026〕10 号）',
-    time: '2026-09-07',
-    core: '过错责任、AI 换脸拟声、训练数据、通知—删除、证据规则'
+    group: '行业自律规范',
+    items: [
+      { name: '《网络视听领域版权保护行业自律公约》第 5 条', url: '行业协会发布' }
+    ]
   }
 ];
 
@@ -151,7 +153,7 @@ const PINGTAI = [
   }
 ];
 
-/* ---------- 4. 四层漏斗 ---------- */
+/* ---------- 4. 四层漏斗（决策模拟器） ---------- */
 const Juece = {
   level1: {
     name: '第一层 · 一票否决',
@@ -175,138 +177,81 @@ const Juece = {
         label: '未经同意对真人换脸 / 克隆声音并商用',
         basis: '《民法典》§1019、§1023；最高法意见 §4',
         detail: '未经自然人同意，利用人工智能处理其姓名、肖像，生成可识别该自然人的虚拟数字形象并使用、公开，构成侵害姓名权、肖像权。未经同意使用自然人声音作为训练语料，模仿其音色、语调和发音风格生成可识别的合成人声，构成侵害声音权益。'
-      },
-      {
-        id: 'L1-4',
-        label: '恶意删除、篡改、隐匿 AI 标识',
-        basis: '《标识办法》§10；《深度合成规定》§18',
-        detail: '任何组织和个人不得恶意删除、篡改、伪造、隐匿生成合成内容标识，不得为他人实施上述行为提供工具或服务。'
-      },
-      {
-        id: 'L1-5',
-        label: '未经授权剪切、改编影视剧片段',
-        basis: '《短视频内容审核标准细则》第 93 条',
-        detail: '未经授权不得对影视剧进行剪切、改编、搬运传播。'
       }
     ]
   },
-
   level2: {
-    name: '第二层 · 平台拦截/处置',
-    color: 'red',
-    desc: '不直接触犯法律，但平台大概率前置拦截、限流或下架。',
+    name: '第二层 · 平台拦截',
+    color: 'orange',
+    desc: '不必然违法，但目标平台大概率前置拦截、限流或下架。',
     items: [
       {
         id: 'L2-1',
-        label: '发布页未勾选"含有 AI 生成内容 / 虚构演绎内容"标签',
-        basis: '中央网信办短视频标注要求',
-        detail: '6 类必选标签为发布必经环节，未勾选将被平台拦截。'
+        label: '未添加 AI 显式标识即上传',
+        basis: '《标识办法》§4；各平台创作者规范',
+        detail: '未在视频起始画面或播放周边添加 AI 生成提示标识，平台审核阶段通常直接拦截。快手小程序要求片头 3 秒动画 + 每集右上角 3 秒，标识尺寸 75px/70px。'
       },
       {
         id: 'L2-2',
-        label: '未按目标平台规格添加标识',
-        basis: '快手小程序《AI 微短剧标识管理规范》等',
-        detail: '例如快手小程序要求片头 3 秒动画 + 每集右上角标识 3 秒；规格不符将被拦截。'
+        label: '使用无授权的知名 IP 形象/角色',
+        basis: '《著作权法》§10；红果四类典型案例',
+        detail: '卡通形象、品牌商标、游戏角色、演员形象四类为平台重点监测对象，AI 生成后使用同样构成侵权，平台侧多为前置拦截处置。'
       },
       {
         id: 'L2-3',
-        label: '使用卡通形象 / 游戏角色 / 品牌商标 / 演员形象而无授权证明',
-        basis: '红果四类典型案例',
-        detail: '红果将卡通形象、品牌商标、游戏角色、演员形象列为四类重点治理对象。'
-      },
-      {
-        id: 'L2-4',
-        label: 'AI 魔改经典 / 儿童题材成人化',
-        basis: '平台内容治理专项',
-        detail: '属平台重点处置场景。据检索报告，红果 2026 年 10 月单月拦截含儿童负面情节的 AI 剧 253 部。'
-      },
-      {
-        id: 'L2-5',
-        label: 'AI 仿冒名人带货',
-        basis: '抖音、快手电商重点治理',
-        detail: '属平台重点处置场景。'
+        label: '未勾选平台必选内容标签',
+        basis: '中央网信办 6 类必选标签要求',
+        detail: '发布时未勾选"含有 AI 生成内容""含有虚构演绎内容"等必选标签，属于发布流程不完整，平台会退回或限制分发。'
       }
     ]
   },
-
   level3: {
-    name: '第三层 · 高风险需整改',
-    color: 'orange',
-    desc: '不必然违法，但存在明确合规瑕疵，须整改后推进。',
+    name: '第三层 · 需整改',
+    color: 'blue',
+    desc: '存在明确可识别的合规瑕疵，可推进但须先整改。',
     items: [
       {
         id: 'L3-1',
-        label: '训练数据来源不明',
+        label: '训练数据来源不明或未留存授权证据',
         basis: '《生成式人工智能服务管理暂行办法》§7',
-        detail: '训练数据须来源合法、不侵害知识产权、涉及个人信息须取得同意。来源不明的训练数据构成合规瑕疵。'
+        detail: '训练数据应来源合法、不侵害他人知识产权。未留存授权链条证据，在争议中无法完成举证，处于不利地位。建议补齐素材授权文件与来源记录。'
       },
       {
         id: 'L3-2',
-        label: '仅凭著作权授权即播出，未审查肖像权',
-        basis: '2025 年 12 月换脸短剧案',
-        detail: '著作权授权不能替代肖像权审查，二者是独立的权利基础。'
+        label: 'AIGC 权属约定不清',
+        basis: '《著作权法》§3、§11、§17',
+        detail: 'AI 生成内容是否构成作品、著作权归属在司法实践中仍存在争议。与工具平台、合作方之间未约定成果权属，会在商用、授权、维权环节产生风险。建议在合同或用户协议中明确约定。'
       },
       {
         id: 'L3-3',
-        label: 'AI 生成内容未加提示标识',
-        basis: '《微短剧发展管理办法》§34',
-        detail: '使用人工智能技术生成、制作的微短剧，制作机构和播出单位应在每集明显位置添加提示标识。'
-      },
-      {
-        id: 'L3-4',
-        label: '作品权属约定不明',
-        basis: '《著作权法》§17、§19',
-        detail: '视听作品著作权归属由当事人约定；没有约定或约定不明的，由制作者享有。AIGC 部分权属更需明确约定。'
-      },
-      {
-        id: 'L3-5',
-        label: '平台未履行通知—删除义务',
-        basis: '《民法典》§1195；最高法意见 §7',
-        detail: '权利人通知后，服务提供者未及时采取停止生成侵权内容等必要措施的，应对损害扩大部分承担责任。'
-      },
-      {
-        id: 'L3-6',
-        label: '生成工具协议约定内容被用于模型训练，而项目需保密',
-        basis: '即梦 AI 协议 9.3',
-        detail: '使用商用生成工具前须审阅用户协议中关于内容使用、模型训练的条款。'
+        label: '隐式标识未写入元数据',
+        basis: '《标识办法》§5',
+        detail: '应在文件元数据中写入生成合成内容属性信息、服务提供者名称或编码、内容编号等。未写入虽不一定被即时拦截，但不符合标识办法要求，属于可被追溯的瑕疵。'
       }
     ]
   },
-
   level4: {
-    name: '第四层 · 提示与最佳实践',
+    name: '第四层 · 最佳实践',
     color: 'green',
-    desc: '不构成违规，但做好可显著降低风险、提升自证能力。',
+    desc: '已落实的规范性动作，可增强抗风险能力。',
     items: [
       {
         id: 'L4-1',
-        label: '保留提示词、参数、迭代记录',
-        basis: '"AI 文生图案"举证标准',
-        detail: '是主张人类实质性智力投入、证明著作权归属的核心证据。'
+        label: '已留存素材授权与训练数据来源记录',
+        basis: '《著作权法》§24；《暂行办法》§7',
+        detail: '完整留存素材授权文件、训练数据来源说明、处理记录，可在争议中完成举证，是抗辩的核心证据。'
       },
       {
         id: 'L4-2',
-        label: '对输入/输出做关键词过滤与相似度检测',
-        basis: '奥特曼案判项',
-        detail: '可有效降低输出内容与在先作品实质相似的风险。'
+        label: '已完成内容合规自查并留存记录',
+        basis: '《微短剧发展管理办法》§25、§34',
+        detail: '上线前对照 11 类禁止内容逐项自查、确认标识添加到位，并留存自查记录，便于应对平台问询与监管检查。'
       },
       {
         id: 'L4-3',
-        label: '开展安全评估与算法备案',
-        basis: '《生成式人工智能服务管理暂行办法》§17',
-        detail: '具有舆论属性或社会动员能力的，应开展安全评估并履行算法备案。'
-      },
-      {
-        id: 'L4-4',
-        label: '对敏感个人信息做影响评估',
-        basis: '《个人信息保护法》§55',
-        detail: '处理敏感个人信息应事前进行个人信息保护影响评估并记录处理情况。'
-      },
-      {
-        id: 'L4-5',
-        label: '建立"先审后播 + 3 人审核 + 书面意见"留痕',
-        basis: '《网络视听节目内容审核通则》',
-        detail: '制度化审核留痕，是可复核、可抗辩的合规基础。'
+        label: '已明确约定成果权属与收益分配',
+        basis: '《著作权法》§17；《民法典》合同编',
+        detail: '与工具平台、合作方、演员等主体分别约定成果权属、使用范围、收益分配与违约责任，降低商用环节纠纷概率。'
       }
     ]
   }
@@ -315,55 +260,28 @@ const Juece = {
 /* ---------- 5. 检索来源 ---------- */
 const SUYUAN = [
   {
-    group: '法律',
+    group: '法律法规原文',
     items: [
-      { name: '《中华人民共和国民法典》', url: 'npc.gov.cn' },
-      { name: '《中华人民共和国著作权法》', url: 'npc.gov.cn' },
-      { name: '《中华人民共和国个人信息保护法》', url: 'npc.gov.cn' },
-      { name: '《中华人民共和国刑法》', url: 'npc.gov.cn' },
-      { name: '《中华人民共和国网络安全法》修改决定（2025-10-28 通过，2026-01-01 施行）', url: 'npc.gov.cn；解读见 cac.gov.cn' }
-    ]
-  },
-  {
-    group: '行政法规',
-    items: [
-      { name: '《广播电视管理条例》（1997 国务院令第 228 号，2020 修订）', url: 'gov.cn' },
-      { name: '《信息网络传播权保护条例》（2006 国务院令第 468 号，2013 修订）', url: 'gov.cn' },
-      { name: '《未成年人网络保护条例》（2023-10-16 公布，2024-01-01 施行）', url: 'gov.cn' }
+      { name: '《中华人民共和国民法典》', url: 'http://www.npc.gov.cn' },
+      { name: '《中华人民共和国著作权法》', url: 'http://www.npc.gov.cn' },
+      { name: '《中华人民共和国个人信息保护法》', url: 'http://www.npc.gov.cn' },
+      { name: '《中华人民共和国刑法》', url: 'http://www.npc.gov.cn' }
     ]
   },
   {
     group: '部门规章与规范性文件',
     items: [
-      { name: '《生成式人工智能服务管理暂行办法》', url: 'gov.cn/zhengce/202311/content_6917778.htm' },
-      { name: '《互联网信息服务深度合成管理规定》', url: 'cac.gov.cn/2022-12/11/c_1672221949354811.htm' },
-      { name: '《人工智能生成合成内容标识办法》', url: 'cac.gov.cn/2025-03/14/c_1743654684782215.htm' },
-      { name: '《网络音视频信息服务管理规定》', url: 'cac.gov.cn/2019-11/29/c_1576561820967678.htm' },
-      { name: '《直播电商监督管理办法》（市场监管总局、网信办令第 117 号，2026-02-01 施行）', url: 'cac.gov.cn/2026-01/07/c_1769516655383334.htm' },
-      { name: '《微短剧发展管理办法》（广电总局令第 16 号）', url: 'nrta.gov.cn' },
-      { name: '《互联网信息服务算法推荐管理规定》（2022-03-01 施行）', url: 'cac.gov.cn' },
-      { name: '《网络信息内容生态治理规定》（2020-03-01 施行）', url: 'cac.gov.cn' }
+      { name: '《生成式人工智能服务管理暂行办法》', url: 'https://www.gov.cn/zhengce/202311/content_6917778.htm' },
+      { name: '《互联网信息服务深度合成管理规定》', url: 'https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm' },
+      { name: '《人工智能生成合成内容标识办法》', url: 'https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm' },
+      { name: '《网络音视频信息服务管理规定》', url: 'https://www.cac.gov.cn/2019-11/29/c_1576561820967678.htm' }
     ]
   },
   {
-    group: '司法政策',
+    group: '课程资料',
     items: [
-      { name: '《最高人民法院关于依法审理涉人工智能纠纷案件的意见》（法发〔2026〕10 号，2026-09-07）', url: 'court.gov.cn' }
-    ]
-  },
-  {
-    group: '行业规范',
-    items: [
-      { name: '《网络视听领域版权保护行业自律公约》（中国网络视听节目服务协会，2026-11-24）', url: 'cnsa.cn' },
-      { name: '《微短剧创作指引（2026 年 Q2）》', url: '行业公开资料' },
-      { name: '《网络视听节目内容审核通则》', url: 'cnsa.cn' },
-      { name: '《网络短视频内容审核标准细则》（100 条）', url: 'cnsa.cn' }
-    ]
-  },
-  {
-    group: '配套标准',
-    items: [
-      { name: 'GB 45438—2025《网络安全技术 人工智能生成合成内容标识方法》', url: '国家标准全文公开系统' }
+      { name: '《AI辅助短剧创作与商用条文检索》（条文原文汇编）', url: '' },
+      { name: '《AI短剧创作与商用_法条文献检索报告》', url: '' }
     ]
   }
 ];
@@ -379,17 +297,17 @@ const KEY_POINT = {
   ]
 };
 
-
-/* ==================== 二、通用逻辑 ==================== */
+/* ==================== 二、通用工具 ==================== */
 
 function esc(s) {
-  return String(s)
+  return String(s == null ? '' : s)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 }
 
+/* ---------- 导航 ---------- */
 function renderNav(active) {
   const links = [
     { href: 'index.html', text: '首页' },
@@ -412,6 +330,7 @@ function renderNav(active) {
     </div>`;
 }
 
+/* ---------- 页脚 ---------- */
 function renderFooter() {
   return `
     <div class="footer">
@@ -420,26 +339,176 @@ function renderFooter() {
     </div>`;
 }
 
+/* ---------- 页面框架注入 ---------- */
 function initPage(active) {
   document.body.insertAdjacentHTML('afterbegin', renderNav(active));
   document.body.insertAdjacentHTML('beforeend', renderFooter());
 }
 
+/* ==================== 三、各页面渲染 ==================== */
 
-/* ==================== 三、决策模拟器逻辑 ==================== */
+/* ---------- 首页 index.html ---------- */
+function renderIndex() {
+  const el = document.getElementById('page-content');
+  if (!el) return;
+  el.innerHTML = `
+    <section class="hero">
+      <h1>AI 短剧合规决策模拟器</h1>
+      <p class="lead">AI 辅助短剧创作与商用的知识产权 · 人格权 · 法律伦理自查工具</p>
+      <p class="desc">从素材输入到商用变现，逐环节排查法律与平台风险。所有结论均标注法律依据与平台规则来源。</p>
+    </section>
 
-function initJuece() {
+    <section class="card-grid">
+      <a class="card" href="guankai.html">
+        <h3>① 五关卡</h3>
+        <p>按创作流程的五个环节，逐环节查看涉及的法律问题与规范依据。</p>
+      </a>
+      <a class="card" href="guifan.html">
+        <h3>② 规范体系</h3>
+        <p>法律、行政法规、部门规章、司法解释、行业自律五层规范全景。</p>
+      </a>
+      <a class="card" href="pingtai.html">
+        <h3>③ 平台规则</h3>
+        <p>六大主流平台在标识、标签、人格权、版权上的具体规则对照。</p>
+      </a>
+      <a class="card" href="juece.html">
+        <h3>④ 决策模拟器</h3>
+        <p>勾选你计划采取的做法，实时获得一票否决 / 平台拦截 / 需整改 / 最佳实践四级结论。</p>
+      </a>
+      <a class="card" href="suyuan.html">
+        <h3>⑤ 检索来源</h3>
+        <p>全部规范性文件的官方原文链接与检索说明。</p>
+      </a>
+    </section>
+
+    <section class="block">
+      <h2>${esc(KEY_POINT.title)}</h2>
+      ${KEY_POINT.paras.map(p => `<p>${esc(p)}</p>`).join('')}
+    </section>
+  `;
+}
+
+/* ---------- 五关卡 guankai.html ---------- */
+function renderGuankai() {
+  const el = document.getElementById('page-content');
+  if (!el) return;
+  el.innerHTML = `
+    <section class="hero">
+      <h1>五个流程环节</h1>
+      <p class="lead">从素材输入到商用变现，每个环节的法律问题与规范依据</p>
+    </section>
+    <section class="block">
+      ${GUANKA.map(g => `
+        <div class="stage">
+          <div class="stage-head">
+            <span class="stage-num">${g.id}</span>
+            <h2>${esc(g.name)}</h2>
+          </div>
+          <div class="stage-body">
+            <div class="stage-row"><span class="label">典型行为</span><p>${esc(g.acts)}</p></div>
+            <div class="stage-row"><span class="label">法律问题</span><p>${esc(g.issues)}</p></div>
+            <div class="stage-row"><span class="label">规范依据</span>
+              <ul class="rules">${g.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </section>
+  `;
+}
+
+/* ---------- 规范体系 guifan.html ---------- */
+function renderGuifan() {
+  const el = document.getElementById('page-content');
+  if (!el) return;
+  el.innerHTML = `
+    <section class="hero">
+      <h1>规范体系全景</h1>
+      <p class="lead">法律 → 行政法规 → 部门规章 → 司法解释 → 行业自律</p>
+    </section>
+    <section class="block">
+      ${GUIFAN.map(g => `
+        <div class="group">
+          <h2 class="group-title">${esc(g.group)}</h2>
+          <ul class="doc-list">
+            ${g.items.map(it => `
+              <li class="doc-item">
+                <span class="doc-name">${esc(it.name || it.files || '')}</span>
+                ${it.core ? `<span class="doc-meta">${esc(it.time || '')} · ${esc(it.core)}</span>` : ''}
+                ${it.url ? `<span class="doc-url">${esc(it.url)}</span>` : ''}
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('')}
+    </section>
+  `;
+}
+
+/* ---------- 平台规则 pingtai.html ---------- */
+function renderPingtai() {
+  const el = document.getElementById('page-content');
+  if (!el) return;
+  el.innerHTML = `
+    <section class="hero">
+      <h1>平台规则横向速查</h1>
+      <p class="lead">法定要求 vs 平台实际执行</p>
+    </section>
+    <section class="block">
+      <div class="table-wrap">
+        <table class="compare">
+          <thead>
+            <tr><th>合规项</th><th>法律与规章要求</th><th>平台实际规则</th></tr>
+          </thead>
+          <tbody>
+            ${PINGTAI.map(r => `
+              <tr>
+                <td class="col-item">${esc(r.item)}</td>
+                <td>${esc(r.legal)}</td>
+                <td>${esc(r.platform)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+/* ---------- 决策模拟器 juece.html ---------- */
+function renderJuece() {
+  const el = document.getElementById('page-content');
+  if (!el) return;
+  el.innerHTML = `
+    <section class="hero">
+      <h1>决策模拟器</h1>
+      <p class="lead">勾选你计划采取的做法，系统实时给出合规结论</p>
+    </section>
+    <section class="block">
+      <div id="layers"></div>
+      <div class="verdict-box">
+        <h3>综合结论</h3>
+        <div id="verdict"></div>
+        <div id="verdict-detail"></div>
+        <button id="reset-btn" class="btn-reset">重置全部</button>
+      </div>
+    </section>
+  `;
+  initJueceLogic();
+}
+
+function initJueceLogic() {
   const layers = [
-    { key: 'level1', data: Juece.level1 },
-    { key: 'level2', data: Juece.level2 },
-    { key: 'level3', data: Juece.level3 },
-    { key: 'level4', data: Juece.level4 }
+    { data: Juece.level1 },
+    { data: Juece.level2 },
+    { data: Juece.level3 },
+    { data: Juece.level4 }
   ];
 
   const container = document.getElementById('layers');
   if (!container) return;
 
-  container.innerHTML = layers.map(({ key, data }) => `
+  container.innerHTML = layers.map(({ data }) => `
     <div class="layer ${data.color}">
       <div class="layer-head">
         <h3>${esc(data.name)}</h3>
@@ -447,7 +516,7 @@ function initJuece() {
       </div>
       <div class="layer-body">
         ${data.items.map(it => `
-          <div class="item" data-id="${it.id}">
+          <div class="item" data-id="${esc(it.id)}">
             <div class="check"></div>
             <div class="item-main">
               <div class="item-label">${esc(it.label)}</div>
@@ -517,13 +586,67 @@ function updateResult(state) {
   } else if (c4 > 0) {
     tag = '<span class="tag tag-green">最佳实践</span>';
     text = `已落实 ${c4} 项规范动作`;
-    body = '<strong style="color:var(--green);">风险控制良好。</strong>你已落实多项最佳实践，这些不构成强制义务，但能显著提升争议中的自证能力。继续保持。';
+    body = '<strong style="color:var(--green);">当前无阻断性风险。</strong>你已落实关键的合规动作，抗风险能力较好。继续按平台规则完成标识与标签流程即可推进。';
   } else {
-    tag = '<span class="tag tag-green">当前</span>';
-    text = '未发现风险项';
+    tag = '<span class="tag tag-gray">待勾选</span>';
+    text = '尚未选择任何做法';
     body = '请在上方逐层勾选你的做法，系统会实时给出结论。';
   }
 
   verdict.innerHTML = tag + '<span>' + text + '</span>';
   detail.innerHTML = body;
+}
+
+/* ---------- 检索来源 suyuan.html ---------- */
+function renderSuyuan() {
+  const el = document.getElementById('page-content');
+  if (!el) return;
+  el.innerHTML = `
+    <section class="hero">
+      <h1>检索来源</h1>
+      <p class="lead">全部规范性文件的官方原文入口</p>
+    </section>
+    <section class="block">
+      ${SUYUAN.map(g => `
+        <div class="group">
+          <h2 class="group-title">${esc(g.group)}</h2>
+          <ul class="doc-list">
+            ${g.items.map(it => `
+              <li class="doc-item">
+                <span class="doc-name">${esc(it.name)}</span>
+                ${it.url ? `<a class="doc-url" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.url)}</a>` : '<span class="doc-url">课程资料</span>'}
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('')}
+    </section>
+  `;
+}
+
+/* ==================== 四、初始化入口 ==================== */
+
+function bootstrap() {
+  const path = location.pathname.split('/').pop() || 'index.html';
+
+  const pages = {
+    'index.html': { active: 'index.html', init: renderIndex },
+    '': { active: 'index.html', init: renderIndex },
+    'guankai.html': { active: 'guankai.html', init: renderGuankai },
+    'guifan.html': { active: 'guifan.html', init: renderGuifan },
+    'pingtai.html': { active: 'pingtai.html', init: renderPingtai },
+    'juece.html': { active: 'juece.html', init: renderJuece },
+    'suyuan.html': { active: 'suyuan.html', init: renderSuyuan }
+  };
+
+  const page = pages[path] || pages['index.html'];
+
+  initPage(page.active);
+  page.init();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrap);
+} else {
+  bootstrap();
 }
