@@ -19,19 +19,27 @@
 </header>
 
 <main>
-  <!-- 模块1 决策模拟器 -->
+  <!-- 模块1 合规体检 -->
   <section id="sim" class="panel active">
-    <div class="card">
+    <div class="card" id="quiz-card">
+      <div class="quiz-meta">
+        <span id="q-step" class="q-step"></span>
+        <span id="q-type" class="q-type"></span>
+      </div>
       <h2 id="q-title"></h2>
       <p id="q-desc" class="desc"></p>
       <div id="options" class="options"></div>
       <div class="progress"><div id="bar"></div></div>
-      <button id="restart" class="ghost" hidden>重新开始</button>
+      <div class="quiz-actions">
+        <button id="prev" class="ghost" hidden>← 上一题</button>
+        <span class="spacer"></span>
+        <button id="next" class="primary" hidden>下一题 →</button>
+      </div>
     </div>
     <div id="result" class="card result" hidden></div>
   </section>
 
-  <!-- 模块2 问答 -->
+  <!-- 模块2 法律问答 -->
   <section id="qa" class="panel">
     <div class="card">
       <h2>法律问答</h2>
@@ -45,11 +53,11 @@
     </div>
   </section>
 
-  <!-- 模块3 法条 -->
+  <!-- 模块3 法条速查 -->
   <section id="law" class="panel">
     <div class="card">
       <h2>法条与规范速查</h2>
-      <p class="desc">点击卡片查看要点。</p>
+      <p class="desc">点击卡片查看条文原文与要点。</p>
       <div id="law-list" class="law-list"></div>
       <div id="law-detail" class="answer" hidden></div>
     </div>
@@ -59,9 +67,9 @@
   <section id="about" class="panel">
     <div class="card">
       <h2>项目说明</h2>
-      <p><b>主题：</b>以"AI 辅助短剧创作与商用"为场景，分析其中的知识产权保护、人格权保护与法律伦理问题，并设计可交互的合规决策模拟器。</p>
+      <p><b>主题：</b>以“AI 辅助短剧创作与商用”为场景，分析其中的知识产权保护、人格权保护与法律伦理问题，并设计可交互的合规决策模拟器。</p>
       <p><b>使用方式：</b>①合规体检模块通过逐项追问，输出风险等级、法律依据与整改建议；②法律问答模块围绕高频法律困境提供参考回答；③法条速查模块汇总核心规范要点。</p>
-      <p><b>设备建议：</b>本工具全部功能在电脑端体验最佳。**导出 PDF 报告建议在电脑端操作**（点击后选择"另存为 PDF"）；手机端受浏览器限制可能无法调起打印，可使用"下载 TXT 备份"代替。</p>
+      <p><b>设备建议：</b>本工具全部功能在电脑端体验最佳。<b>导出 PDF 报告建议在电脑端操作</b>（点击后选择“另存为 PDF”）；手机端受浏览器限制可能无法调起打印，可使用“下载 TXT 备份”代替。</p>
       <p><b>知识来源：</b>《民法典》人格权编、《个人信息保护法》、《人工智能生成合成内容标识办法》、《互联网信息服务深度合成管理规定》、《微短剧发展管理办法》、最高人民法院涉人工智能纠纷案件意见，以及短剧漫剧行业版权保护指引等。</p>
       <p class="warn"><b>免责声明：</b>本工具为课程作业性质的法律合规学习演示，输出内容仅供参考，不构成法律建议，亦不能替代执业律师的专业意见。具体事宜应以现行法律法规及各方约定为准。</p>
     </div>
